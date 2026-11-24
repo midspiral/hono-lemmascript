@@ -6,7 +6,7 @@ ghost function Decoded(s: string): string
 ghost predicate HasPathTraversal(s: string)
 
 method decodeAndValidatePath(rawPath: string) returns (res: Option<string>)
-  ensures (match res { case Some(i_result_val) => ((i_result_val == Decoded(rawPath)) && !(HasPathTraversal(i_result_val))) case None => true })
+  ensures ((res).Some? ==> ((var i_compare0: Option<string> := res; (var i_compare1 := Decoded(rawPath); (match i_compare0 { case Some(i_value) => (i_value == i_compare1) case None => false }))) && !(HasPathTraversal(res.value))))
 {
   var filename: string := *;
   assume {:axiom} (filename == Decoded(rawPath));

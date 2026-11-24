@@ -91,17 +91,15 @@ function matchIPv4CIDR(remoteIPv4Addr: int, mask: int, maskedAddr: int): bool
 
 function matchSingleCIDR(rule: CIDRRule, remoteAddr: int, remoteIPv4Addr: Option<int>, remoteIsIPv4: bool): bool
   requires (remoteAddr >= 0)
-  requires (match remoteIPv4Addr { case Some(i_remoteIPv4Addr_val) => (i_remoteIPv4Addr_val >= 0) case None => true })
+  requires ((remoteIPv4Addr).Some? ==> (var i_compare0: Option<int> := remoteIPv4Addr; (match i_compare0 { case Some(i_value) => (i_value >= 0) case None => false })))
   requires (rule.mask >= 0)
   requires (rule.maskedAddr >= 0)
 {
   if rule.isIPv4 then
-    match remoteIPv4Addr {
-      case Some(i_remoteIPv4Addr_val) =>
-        matchIPv4CIDR(i_remoteIPv4Addr_val, rule.mask, rule.maskedAddr)
-      case None =>
-        false
-    }
+    if !((remoteIPv4Addr).Some?) then
+      false
+    else
+      matchIPv4CIDR(remoteIPv4Addr.value, rule.mask, rule.maskedAddr)
   else
     if remoteIsIPv4 then
       false
