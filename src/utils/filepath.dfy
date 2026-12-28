@@ -9,7 +9,7 @@ ghost predicate ContainsParentDir(s: string)
 method getFilePathWithoutDefaultDocument(options: FilePathOptionsCore) returns (res: Option<string>)
   ensures (match res { case Some(i_result_val) => !(ContainsParentDir(options.filename)) case None => true })
 {
-  var root := (match options.root { case Some(i_value) => (if (|i_value| > 0) then i_value else "") case None => "" });
+  var root := (match (match options.root { case Some(i_oc0_val) => (if (|i_oc0_val| > 0) then Option.Some(i_oc0_val) else Option.None) case None => Option.None }) { case Some(i_oc1_val) => i_oc1_val case None => "" });
   var filename := options.filename;
   var hasParentDir: bool := *;
   assume {:axiom} (hasParentDir == ContainsParentDir(filename));
